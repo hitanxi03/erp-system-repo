@@ -1,0 +1,209 @@
+.sidebar {
+    width: var(--sidebar-w);
+    height: 100vh;
+    background-color: var(--bg-surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+}
+
+.sidebar-header {
+    height: var(--navbar-h);
+    display: flex;
+    align-items: center;
+    padding: 0 1.5rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.logo-icon {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+    color: white;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.25rem;
+    box-shadow: 0 2px 4px rgba(79, 70, 229, 0.3);
+}
+
+.logo-text {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: -0.025em;
+}
+
+.sidebar-nav {
+    flex: 1;
+    padding: 1.5rem 1rem;
+    overflow-y: auto;
+}
+
+.nav-group-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.75rem;
+    padding-left: 0.75rem;
+}
+
+.sidebar ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 1rem;
+    padding: 0.75rem;
+    border-radius: var(--radius-md);
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.nav-link-content {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex: 1;
+}
+
+.nav-link:hover {
+    background-color: var(--bg-hover);
+    color: var(--text-main);
+}
+
+.nav-link.active {
+    background-color: var(--primary-light);
+    color: var(--primary);
+}
+
+.nav-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar-footer {
+    padding: 1rem;
+    border-top: 1px solid var(--border);
+}
+
+.logout-btn {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.logout-btn:hover {
+    background-color: #fee2e2;
+    color: var(--danger);
+    border-color: transparent;
+}
+
+.chevron-icon {
+    display: flex;
+    align-items: center;
+    transition: transform 0.2s ease;
+}
+
+.chevron-icon.expanded {
+    transform: rotate(180deg);
+}
+
+.sub-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-left: 2.5rem;
+    margin-top: 0.25rem;
+    overflow: hidden;
+}
+
+.sub-nav-link {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-md);
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.875rem;
+    transition: all 0.2s ease;
+}
+
+.sub-nav-link:hover {
+    color: var(--primary);
+}
+
+.sub-nav-link.active {
+    color: var(--primary);
+    background-color: transparent;
+    font-weight: 600;
+}
+
+/* Level 3 Nested Menu Styles */
+.nested-group {
+    margin-top: 0.25rem;
+    margin-bottom: 0.25rem;
+}
+
+.nested-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.5rem 0.75rem;
+    opacity: 0.7;
+}
+
+.nested-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    padding-left: 1rem;
+    border-left: 1px dashed var(--border);
+    margin-left: 0.75rem;
+}
+
+.deep-nav-link {
+    font-size: 0.8125rem;
+    padding: 0.4rem 0.75rem;
+}
+
+/* Dark mode specific tweaks */
+@media (prefers-color-scheme: dark) {
+    .logout-btn:hover {
+        background-color: rgba(239, 68, 68, 0.1);
+    }
+}
